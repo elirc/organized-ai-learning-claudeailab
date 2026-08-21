@@ -13,7 +13,17 @@ export const DIMENSION_LABELS: Record<string, string> = {
 
 export const STATUS_OPTIONS = ['planned', 'active', 'completed', 'archived'] as const;
 export const LOG_TYPES = ['observation', 'insight', 'problem', 'breakthrough', 'decision'] as const;
-export const SKILL_CATEGORIES = ['tools', 'techniques', 'patterns'] as const;
+export const SKILL_CATEGORIES = ['tools', 'techniques', 'patterns', 'dotnet', 'frontend', 'system-design', 'architecture'] as const;
+
+export const CATEGORY_LABELS: Record<string, string> = {
+  tools: 'Tools',
+  techniques: 'Techniques',
+  patterns: 'Patterns',
+  dotnet: '.NET Full-Stack',
+  frontend: 'Frontend (React / TypeScript)',
+  'system-design': 'System Design',
+  architecture: 'Architecture',
+};
 
 export const STATUS_COLORS: Record<string, string> = {
   planned: 'bg-slate-600 text-slate-100',

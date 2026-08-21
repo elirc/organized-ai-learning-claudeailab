@@ -14,6 +14,7 @@ A personal experiment tracker and skill progression system for evaluating AI-ass
   - [Experiments](#experiments)
   - [Experiment Detail](#experiment-detail)
   - [Skill Map](#skill-map)
+  - [Learn Tracks](#learn-tracks)
   - [Experiment Queue](#experiment-queue)
   - [Insights & Analytics](#insights--analytics)
   - [Webhook API](#webhook-api)
@@ -85,9 +86,11 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 On first run, the seed script creates:
 
-- **8 default skill nodes**: Prompt Engineering, Custom Instructions, MCP Servers, Agentic Workflows, Code Generation, Debugging with AI, AI-Assisted Architecture, Tool Orchestration
+- **27 skill nodes** across 7 categories: the original AI-coding skills (Prompt Engineering, Custom Instructions, MCP Servers, Agentic Workflows, Code Generation, Debugging with AI, AI-Assisted Architecture, Tool Orchestration) plus a mid-level full-stack tree — **.NET** (ASP.NET Core APIs, Entity Framework Core, C# Async & Performance, .NET Auth & Security, .NET Testing & Delivery), **Frontend** (TypeScript Type System, React Patterns & Hooks, State & Data Fetching, Frontend Performance, Frontend Testing), **System Design** (API Design, Caching & CDNs, Data Modeling at Scale, Queues & Async Processing, Resilience & Observability), and **Architecture** (Architecture Styles, Domain Modeling (DDD), Distributed Systems Patterns, Architecture Decisions & Refactoring)
 - **1 completed example experiment** ("Claude Code + CLAUDE.md for API scaffolding") with full evaluations and journal entries
-- **2 queue items** ready to start
+- **7 queue items** ready to start, spanning AI tooling, .NET, React, system design, and architecture
+
+Re-running the seed is safe: skill seeding is additive (new skills are inserted by name, existing data untouched), and the example experiment/queue items are only created when their tables are empty.
 
 ---
 
@@ -240,6 +243,35 @@ The skill map page (`/skills`) tracks your proficiency across different AI codin
 proficiency = AVG(all evaluation scores WHERE experiment.skill = skill.name AND experiment.status = 'completed')
 confidence = COUNT(completed experiments WHERE experiment.skill = skill.name)
 ```
+
+---
+
+### Learn Tracks
+
+The learn section (`/learn`) is a built-in curriculum for mid-level full-stack development, wired into the experiment system.
+
+**Four curated tracks** (31 modules total), defined in [src/lib/curriculum.ts](src/lib/curriculum.ts):
+
+| Track | Focus |
+|-------|-------|
+| **.NET Full-Stack** | ASP.NET Core pipeline & DI, EF Core in production, async/cancellation, auth (JWT/Identity/policies), error contracts, background work & outbox, testing (xUnit/WebApplicationFactory/Testcontainers), Docker & observability |
+| **React & TypeScript** | Advanced types & discriminated unions, the rendering model, useEffect done right, state taxonomy, TanStack Query, forms with RHF + zod, performance profiling, testing with RTL/MSW/Playwright |
+| **Practical System Design** | Requirements & estimation, caching patterns, databases at scale (indexes, replication, sharding), queues & delivery semantics, API design (pagination/idempotency/rate limits), resilience (timeouts/retries/circuit breakers), observability, four classic design walkthroughs |
+| **Architecture in Practice** | Layered vs clean vs hexagonal vs vertical slice, DDD-lite, modular monoliths, microservices realities & sagas, event-driven + CQRS, ADRs & tradeoff thinking, refactoring legacy (strangler fig) |
+
+**Each module contains**:
+- A summary of why the topic matters at mid-level
+- Key concepts to master
+- Common pitfalls (the mistakes that show up in real code reviews)
+- One hands-on exercise
+- Curated resources (official docs and canonical articles)
+
+**Integration with the lab**:
+- **Queue exercise** — one click pushes a module's exercise into the Experiment Queue, linked to the matching skill node, so you can run it as a scored experiment
+- **Mark as done** — per-module completion with track progress bars (stored in `localStorage`, per browser)
+- Completing exercises as experiments feeds the Skill Map's proficiency scores for the .NET / frontend / system-design / architecture skills
+
+To extend the curriculum, edit `src/lib/curriculum.ts` — tracks and modules are plain typed data.
 
 ---
 
@@ -496,6 +528,10 @@ src/
         page.tsx            # Experiment detail (evaluations, journal, details)
     skills/
       page.tsx              # Skill map visualization
+    learn/
+      page.tsx              # Learning tracks overview with progress
+      [trackId]/
+        page.tsx            # Track detail (modules, exercises, resources)
     queue/
       page.tsx              # Queue management
     insights/
@@ -547,6 +583,8 @@ src/
     index.ts                # Database connection (SQLite + WAL mode)
     seed.ts                 # Database seeding script
   lib/
+    curriculum.ts           # Learn tracks: modules, exercises, resources (static content)
+    learn-progress.ts       # localStorage helpers for Learn module completion
     constants.ts            # Default dimensions, status options, colors
     utils.ts                # cn(), formatDate(), formatRelativeTime(), daysSince()
 data/

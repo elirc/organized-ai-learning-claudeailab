@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { SKILL_CATEGORIES } from "@/lib/constants";
+import { SKILL_CATEGORIES, CATEGORY_LABELS } from "@/lib/constants";
 import { toast } from "sonner";
 
 interface SkillNode {
@@ -100,7 +100,7 @@ export default function SkillsPage() {
       ) : (
         Object.entries(grouped).map(([category, nodes]) => (
           <div key={category}>
-            <h2 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-3">{category}</h2>
+            <h2 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-3">{CATEGORY_LABELS[category] || category}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {nodes.map(skill => (
                 <Card key={skill.id} className="cursor-pointer hover:border-gray-700 transition-colors" onClick={() => toggleExpand(skill)}>
@@ -171,7 +171,7 @@ export default function SkillsPage() {
             <div>
               <label className="text-sm text-gray-400 mb-1 block">Category</label>
               <Select value={form.category} onChange={e => setForm({ ...form, category: e.target.value })}>
-                {SKILL_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
+                {SKILL_CATEGORIES.map(c => <option key={c} value={c}>{CATEGORY_LABELS[c] || c}</option>)}
               </Select>
             </div>
             <div className="flex justify-end gap-2">
